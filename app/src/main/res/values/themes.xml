@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.MatatuFareTracker" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.MatatuFareTracker.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/fare_yellow</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">400</item>
+        <item name="postSplashScreenTheme">@style/Theme.MatatuFareTracker</item>
+    </style>
+</resources>
+

@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_launcher_backgroud.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_launcher_backgroud.xml"
+    },
+    {
+        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_splash_logo.xml.flat",
+        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_splash_logo.xml"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_notification.xml.flat",
+        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_notification.xml"
+    }
+]

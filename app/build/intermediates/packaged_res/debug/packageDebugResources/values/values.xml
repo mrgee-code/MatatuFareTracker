@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fare_black">#1B1B1B</color>
+    <color name="fare_yellow">#F9A825</color>
+    <string name="app_name">Matatu Fare Tracker</string>
+    <string name="gcm_defaultSenderId" translatable="false">346773605707</string>
+    <string name="google_api_key" translatable="false">AIzaSyBEpEJ9CGJZSJERL-dQIUdFu2V7Z1RFkcE</string>
+    <string name="google_app_id" translatable="false">1:346773605707:android:bf9df1af61c26824966cce</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBEpEJ9CGJZSJERL-dQIUdFu2V7Z1RFkcE</string>
+    <string name="google_storage_bucket" translatable="false">matatufaretracker.firebasestorage.app</string>
+    <string name="project_id" translatable="false">matatufaretracker</string>
+    <style name="Theme.MatatuFareTracker" parent="android:Theme.Material.Light.NoActionBar"/>
+    <style name="Theme.MatatuFareTracker.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/fare_yellow</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">400</item>
+        <item name="postSplashScreenTheme">@style/Theme.MatatuFareTracker</item>
+    </style>
+</resources>
