@@ -1,10 +1,11 @@
 com.mrgeecode.matatufaretracker
 color fare_black
 color fare_yellow
-drawable ic_launcher_backgroud
+drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable ic_notification
 drawable ic_splash_logo
+mipmap ic_launcher
 string app_name
 string gcm_defaultSenderId
 string google_api_key

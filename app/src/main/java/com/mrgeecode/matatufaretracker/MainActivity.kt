@@ -47,7 +47,11 @@ fun MatatuFareTrackerApp(startDestination: String = Screen.Home.route) {
     // Anonymous sign-in so every fare report/route write has a valid userId.
     // No UI needed — this is a one-time background call per app session.
     LaunchedEffect(Unit) {
-        AuthRepository().ensureSignedIn()
+        try {
+            AuthRepository().ensureSignedIn()
+        } catch (e: Exception) {
+            // Swallowed deliberately — an auth failure at startup shouldn't crash the app
+        }
     }
 
     // Android 13+ requires runtime permission before notifications (favorite-route
