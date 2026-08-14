@@ -87,6 +87,9 @@ fun RouteDetailScreen(
     LaunchedEffect(uiState) {
         if (uiState is RouteDetailUiState.RouteDeleted) onBackClick()
     }
+    LaunchedEffect(Unit) {
+        viewModel.load()
+    }
 
     Scaffold(
         topBar = {
