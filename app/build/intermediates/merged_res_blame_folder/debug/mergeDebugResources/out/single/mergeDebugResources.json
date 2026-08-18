@@ -1,26 +1,66 @@
 [
     {
-        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_launcher_foreground.xml"
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-hdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_launcher_background.xml"
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-xhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_splash_logo.xml.flat",
-        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_splash_logo.xml"
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_launcher_backgroud.xml.flat",
-        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_launcher_backgroud.xml"
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-hdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-debug-59:/drawable_ic_notification.xml.flat",
-        "source": "/home/emobilis/.gradle/daemon/9.5.0/com.mrgeecode.matatufaretracker.app-main-61:/drawable/ic_notification.xml"
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-xxxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-xxhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/drawable_ic_splash_logo.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/drawable/ic_splash_logo.xml"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/drawable_ic_notification.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/drawable/ic_notification.xml"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-mdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.mrgeecode.matatufaretracker.app-debug-58:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.mrgeecode.matatufaretracker.app-main-60:/mipmap-xxhdpi/ic_launcher.webp"
     }
 ]

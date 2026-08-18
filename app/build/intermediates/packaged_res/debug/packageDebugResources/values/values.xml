@@ -2,7 +2,9 @@
 <resources>
     <color name="fare_black">#1B1B1B</color>
     <color name="fare_yellow">#F9A825</color>
+    <color name="ic_launcher_background">#F9A825</color>
     <string name="app_name">Matatu Fare Tracker</string>
+    <string name="default_web_client_id" translatable="false">346773605707-qv7902stpo6msjtkhi3efr53kss7s0d4.apps.googleusercontent.com</string>
     <string name="gcm_defaultSenderId" translatable="false">346773605707</string>
     <string name="google_api_key" translatable="false">AIzaSyBEpEJ9CGJZSJERL-dQIUdFu2V7Z1RFkcE</string>
     <string name="google_app_id" translatable="false">1:346773605707:android:bf9df1af61c26824966cce</string>

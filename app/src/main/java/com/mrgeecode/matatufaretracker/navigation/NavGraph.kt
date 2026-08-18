@@ -2,14 +2,18 @@ package com.mrgeecode.matatufaretracker.navigation
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.mrgeecode.matatufaretracker.data.repository.AuthRepository
 import com.mrgeecode.matatufaretracker.ui.screens.AddEditRouteScreen
 import com.mrgeecode.matatufaretracker.ui.screens.HomeScreen
+import com.mrgeecode.matatufaretracker.ui.screens.LoginScreen
 import com.mrgeecode.matatufaretracker.ui.screens.OnboardingScreen
 import com.mrgeecode.matatufaretracker.ui.screens.ReportFareScreen
 import com.mrgeecode.matatufaretracker.ui.screens.RouteDetailScreen
@@ -17,16 +21,15 @@ import com.mrgeecode.matatufaretracker.ui.screens.SaccoDirectoryScreen
 import com.mrgeecode.matatufaretracker.ui.screens.SaccoRoutesScreen
 import com.mrgeecode.matatufaretracker.ui.screens.TripPlannerScreen
 import com.mrgeecode.matatufaretracker.util.OnboardingPreferences
-import androidx.compose.ui.platform.LocalContext
 
 private const val ARG_ROUTE_ID = "routeId"
 private const val ARG_REPORT_ID = "reportId"
 private const val ARG_SACCO_NAME = "saccoName"
-private const val NONE = "none" // sentinel for "no id" since NavType.StringType can't be null
+private const val NONE = "none"
 
 sealed class Screen(val route: String) {
     object Onboarding : Screen("onboarding")
-
+    object Login : Screen("login")
     object Home : Screen("home")
 
     object AddRoute : Screen("add_route") {
@@ -41,7 +44,6 @@ sealed class Screen(val route: String) {
         fun createRoute(routeId: String) = "route_detail/$routeId"
     }
 
-    // reportId is $NONE when creating a new report, or an actual id when editing
     object ReportFare : Screen("report_fare/{$ARG_ROUTE_ID}/{$ARG_REPORT_ID}") {
         fun createRoute(routeId: String, reportId: String? = null) =
             "report_fare/$routeId/${reportId ?: NONE}"
@@ -51,7 +53,6 @@ sealed class Screen(val route: String) {
         fun createRoute() = "sacco_directory"
     }
 
-    // SACCO names can contain spaces/punctuation, so they're URL-encoded in the path.
     object SaccoRoutes : Screen("sacco_routes/{$ARG_SACCO_NAME}") {
         fun createRoute(saccoName: String) = "sacco_routes/${Uri.encode(saccoName)}"
     }
@@ -64,43 +65,85 @@ sealed class Screen(val route: String) {
 @Composable
 fun AppNavGraph(
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Screen.Home.route
+    authRepository: AuthRepository = remember { AuthRepository() },
+    startDestination: String? = null
 ) {
     val context = LocalContext.current
+    val onboardingPrefs = remember { OnboardingPreferences(context) }
 
-    NavHost(navController = navController, startDestination = startDestination) {
+    val initialDestination = remember(startDestination) {
+        if (startDestination != null) {
+            startDestination
+        } else if (!onboardingPrefs.hasSeenOnboarding()) {
+            Screen.Onboarding.route
+        } else if (authRepository.currentUserId == null) {
+            Screen.Login.route
+        } else {
+            Screen.Home.route
+        }
+    }
 
-        // ---------- Onboarding: shown once, before Home, on first launch ----------
+    NavHost(navController = navController, startDestination = initialDestination) {
+
         composable(Screen.Onboarding.route) {
             OnboardingScreen(
                 onFinish = {
-                    OnboardingPreferences(context).setHasSeenOnboarding(true)
-                    navController.navigate(Screen.Home.route) {
+                    onboardingPrefs.setHasSeenOnboarding(true)
+                    val nextDestination = if (authRepository.currentUserId != null) {
+                        Screen.Home.route
+                    } else {
+                        Screen.Login.route
+                    }
+                    navController.navigate(nextDestination) {
                         popUpTo(Screen.Onboarding.route) { inclusive = true }
+                        launchSingleTop = true
                     }
                 }
             )
         }
 
-        // ---------- Home: list of routes (Read) ----------
-        composable(Screen.Home.route) {
-            HomeScreen(
-                onRouteClick = { routeId ->
-                    navController.navigate(Screen.RouteDetail.createRoute(routeId))
-                },
-                onAddRouteClick = {
-                    navController.navigate(Screen.AddRoute.createRoute())
-                },
-                onSaccoDirectoryClick = {
-                    navController.navigate(Screen.SaccoDirectory.createRoute())
-                },
-                onTripPlannerClick = {
-                    navController.navigate(Screen.TripPlanner.createRoute())
+        composable(Screen.Login.route) {
+            LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 }
             )
         }
 
-        // ---------- Add Route (Create) ----------
+        composable(Screen.Home.route) {
+            HomeScreen(
+                onRouteClick = { routeId ->
+                    navController.navigate(Screen.RouteDetail.createRoute(routeId)) {
+                        launchSingleTop = true
+                    }
+                },
+                onAddRouteClick = {
+                    navController.navigate(Screen.AddRoute.createRoute()) {
+                        launchSingleTop = true
+                    }
+                },
+                onSaccoDirectoryClick = {
+                    navController.navigate(Screen.SaccoDirectory.createRoute()) {
+                        launchSingleTop = true
+                    }
+                },
+                onTripPlannerClick = {
+                    navController.navigate(Screen.TripPlanner.createRoute()) {
+                        launchSingleTop = true
+                    }
+                },
+                onSignOutClick = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(0) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
+            )
+        }
+
         composable(Screen.AddRoute.route) {
             AddEditRouteScreen(
                 routeId = null,
@@ -109,7 +152,6 @@ fun AppNavGraph(
             )
         }
 
-        // ---------- Edit Route (Update) ----------
         composable(
             route = Screen.EditRoute.route,
             arguments = listOf(navArgument(ARG_ROUTE_ID) { type = NavType.StringType })
@@ -122,7 +164,6 @@ fun AppNavGraph(
             )
         }
 
-        // ---------- Route Detail: route info + its fare reports (Read), entry to Update/Delete ----------
         composable(
             route = Screen.RouteDetail.route,
             arguments = listOf(navArgument(ARG_ROUTE_ID) { type = NavType.StringType })
@@ -132,15 +173,18 @@ fun AppNavGraph(
                 routeId = routeId,
                 onBackClick = { navController.popBackStack() },
                 onReportFareClick = { rId, reportId ->
-                    navController.navigate(Screen.ReportFare.createRoute(rId, reportId))
+                    navController.navigate(Screen.ReportFare.createRoute(rId, reportId)) {
+                        launchSingleTop = true
+                    }
                 },
                 onEditRouteClick = { rId ->
-                    navController.navigate(Screen.EditRoute.createRoute(rId))
+                    navController.navigate(Screen.EditRoute.createRoute(rId)) {
+                        launchSingleTop = true
+                    }
                 }
             )
         }
 
-        // ---------- Report Fare: create a new report, or edit an existing one (Create/Update) ----------
         composable(
             route = Screen.ReportFare.route,
             arguments = listOf(
@@ -160,17 +204,17 @@ fun AppNavGraph(
             )
         }
 
-        // ---------- SACCO Directory: SACCOs derived from routes (Read) ----------
         composable(Screen.SaccoDirectory.route) {
             SaccoDirectoryScreen(
                 onBackClick = { navController.popBackStack() },
                 onSaccoClick = { saccoName ->
-                    navController.navigate(Screen.SaccoRoutes.createRoute(saccoName))
+                    navController.navigate(Screen.SaccoRoutes.createRoute(saccoName)) {
+                        launchSingleTop = true
+                    }
                 }
             )
         }
 
-        // ---------- Routes belonging to one SACCO ----------
         composable(
             route = Screen.SaccoRoutes.route,
             arguments = listOf(navArgument(ARG_SACCO_NAME) { type = NavType.StringType })
@@ -180,12 +224,13 @@ fun AppNavGraph(
                 saccoName = Uri.decode(encodedName),
                 onBackClick = { navController.popBackStack() },
                 onRouteClick = { routeId ->
-                    navController.navigate(Screen.RouteDetail.createRoute(routeId))
+                    navController.navigate(Screen.RouteDetail.createRoute(routeId)) {
+                        launchSingleTop = true
+                    }
                 }
             )
         }
 
-        // ---------- Multi-leg trip planner ----------
         composable(Screen.TripPlanner.route) {
             TripPlannerScreen(
                 onBackClick = { navController.popBackStack() }

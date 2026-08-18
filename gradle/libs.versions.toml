@@ -10,6 +10,8 @@ firebaseBom = "34.0.0"
 googleServices = "4.4.2"
 kotlinxCoroutinesPlayServices = "1.9.0"
 coreSplashscreen = "1.2.0"
+# Add this version for Google Sign-In
+playServicesAuth = "21.3.0"
 
 [libraries]
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -31,11 +33,10 @@ firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "kotlinxCoroutinesPlayServices" }
+# Add this library for the Google Sign-In UI pop-up
+play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-# Note: no kotlin-android plugin entry — AGP 9.x's built-in Kotlin support
-# replaces it. Only the Compose compiler plugin (below) is still needed
-# separately, and it reuses the same "kotlin" version above.
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

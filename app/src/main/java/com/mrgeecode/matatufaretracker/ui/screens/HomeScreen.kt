@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.DirectionsBus
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -36,25 +38,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.mrgeecode.matatufaretracker.data.model.Route
+import com.mrgeecode.matatufaretracker.data.repository.AuthRepository
 import com.mrgeecode.matatufaretracker.viewmodel.HomeUiState
 import com.mrgeecode.matatufaretracker.viewmodel.HomeViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onRouteClick: (String) -> Unit,
     onAddRouteClick: () -> Unit,
     onSaccoDirectoryClick: () -> Unit,
     onTripPlannerClick: () -> Unit,
+    onSignOutClick: () -> Unit,
+    authRepository: AuthRepository = remember { AuthRepository() },
     viewModel: HomeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val favoriteRouteIds by viewModel.favoriteRouteIds.collectAsState()
     val showFavoritesOnly by viewModel.showFavoritesOnly.collectAsState()
+
     LaunchedEffect(Unit) {
         viewModel.loadRoutes()
     }
@@ -69,6 +77,17 @@ fun HomeScreen(
                     }
                     IconButton(onClick = onSaccoDirectoryClick) {
                         Icon(Icons.Default.DirectionsBus, contentDescription = "SACCO directory")
+                    }
+                    IconButton(
+                        onClick = {
+                            authRepository.signOut()
+                            onSignOutClick()
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                            contentDescription = "Sign Out"
+                        )
                     }
                 }
             )
