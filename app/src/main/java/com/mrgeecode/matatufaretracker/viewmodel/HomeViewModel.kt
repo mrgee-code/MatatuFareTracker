@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 sealed class HomeUiState {
-    object Loading : HomeUiState()
+    data object Loading : HomeUiState()
     data class Success(val routes: List<Route>, val isFiltered: Boolean) : HomeUiState()
     data class Error(val message: String) : HomeUiState()
 }
@@ -44,6 +44,7 @@ class HomeViewModel(
         loadFavorites()
     }
 
+    /** Loads all routes from the repository and applies current filtering options. */
     fun loadRoutes() {
         viewModelScope.launch {
             _uiState.value = HomeUiState.Loading
@@ -56,43 +57,44 @@ class HomeViewModel(
         }
     }
 
+    /** Loads user's favorite routes. Fails gracefully if offline or unauthenticated. */
     private fun loadFavorites() {
         viewModelScope.launch {
             try {
-                val userId = authRepository.ensureSignedIn()
+                val userId = authRepository.currentUserId ?: return@launch
                 _favoriteRouteIds.value = userRepository.getFavoriteRouteIds(userId).toSet()
             } catch (e: Exception) {
-                // Favorites are a nice-to-have — a failure here shouldn't block the route list.
+                // Non-blocking: failure here shouldn't disrupt the route list display.
             }
         }
     }
 
+    /** Updates the active search keyword and triggers filtering. */
     fun onSearchQueryChange(query: String) {
         _searchQuery.value = query
         applyFilter()
     }
 
+    /** Toggles the filter view between all routes and only user-favorited routes. */
     fun onToggleShowFavoritesOnly() {
         _showFavoritesOnly.value = !_showFavoritesOnly.value
         applyFilter()
     }
 
-    /** Toggles favorite status and (un)subscribes the device from that route's push topic. */
+    /**
+     * Toggles favorite status with an optimistic UI update, syncs with backend,
+     * and manages push notification topic subscriptions. Rolls back on failure.
+     */
     fun toggleFavorite(routeId: String) {
         val isCurrentlyFavorite = _favoriteRouteIds.value.contains(routeId)
         val newValue = !isCurrentlyFavorite
 
-        // Optimistic UI update
-        _favoriteRouteIds.value = if (newValue) {
-            _favoriteRouteIds.value + routeId
-        } else {
-            _favoriteRouteIds.value - routeId
-        }
-        applyFilter()
+        // 1. Perform optimistic UI update
+        updateLocalFavorites(routeId, newValue)
 
         viewModelScope.launch {
             try {
-                val userId = authRepository.ensureSignedIn()
+                val userId = authRepository.currentUserId ?: return@launch
                 userRepository.setFavorite(userId, routeId, newValue)
 
                 val topic = topicForRoute(routeId)
@@ -102,17 +104,23 @@ class HomeViewModel(
                     FirebaseMessaging.getInstance().unsubscribeFromTopic(topic)
                 }
             } catch (e: Exception) {
-                // Roll back the optimistic update if the write failed.
-                _favoriteRouteIds.value = if (newValue) {
-                    _favoriteRouteIds.value - routeId
-                } else {
-                    _favoriteRouteIds.value + routeId
-                }
-                applyFilter()
+                // 2. Roll back the optimistic update if network/database call fails
+                updateLocalFavorites(routeId, isCurrentlyFavorite)
             }
         }
     }
 
+    /** Helper function to update the local favorite IDs set and re-apply filters. */
+    private fun updateLocalFavorites(routeId: String, isFavorite: Boolean) {
+        _favoriteRouteIds.value = if (isFavorite) {
+            _favoriteRouteIds.value + routeId
+        } else {
+            _favoriteRouteIds.value - routeId
+        }
+        applyFilter()
+    }
+
+    /** Applies search queries and favorites filtering logic against the master route list. */
     private fun applyFilter() {
         val query = _searchQuery.value.trim()
         var filtered = allRoutes
@@ -124,9 +132,9 @@ class HomeViewModel(
         if (query.isNotBlank()) {
             filtered = filtered.filter { route ->
                 route.origin.contains(query, ignoreCase = true) ||
-                    route.destination.contains(query, ignoreCase = true) ||
-                    route.stageName.contains(query, ignoreCase = true) ||
-                    route.saccoName.contains(query, ignoreCase = true)
+                        route.destination.contains(query, ignoreCase = true) ||
+                        route.stageName.contains(query, ignoreCase = true) ||
+                        route.saccoName.contains(query, ignoreCase = true)
             }
         }
 

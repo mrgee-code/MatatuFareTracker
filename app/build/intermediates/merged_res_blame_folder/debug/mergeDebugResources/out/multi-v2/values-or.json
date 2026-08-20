@@ -1,95 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.mrgeecode.matatufaretracker.app-mergeDebugResources-57:/values-or/values-or.xml",
+            "outputFile": "com.mrgeecode.matatufaretracker.app-mergeDebugResources-56:/values-or/values-or.xml",
             "map": [
                 {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/fa10a292b34d5423da528266403b2cfb/transformed/browser-1.4.0/res/values-or/values-or.xml",
-                    "from": {
-                        "startLines": "2,3,4,5",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "55,165,270,383",
-                        "endColumns": "109,104,112,108",
-                        "endOffsets": "160,265,378,487"
-                    },
-                    "to": {
-                        "startLines": "33,37,38,39",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "3724,4112,4217,4330",
-                        "endColumns": "109,104,112,108",
-                        "endOffsets": "3829,4212,4325,4434"
-                    }
-                },
-                {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/12cadc83259fe3a101b9b689ff833127/transformed/play-services-basement-18.4.0/res/values-or/values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "135",
-                        "endOffsets": "330"
-                    },
-                    "to": {
-                        "startLines": "23",
-                        "startColumns": "4",
-                        "startOffsets": "2479",
-                        "endColumns": "139",
-                        "endOffsets": "2614"
-                    }
-                },
-                {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/e75bc71375fb1f4b0e018fdd1a963c04/transformed/ui/res/values-or/values-or.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "105,199,296,383,475,575,661,738,836,924,1011,1089,1171,1241,1325,1400,1477,1553,1636,1703",
-                        "endColumns": "93,96,86,91,99,85,76,97,87,86,77,81,69,83,74,76,75,82,66,118",
-                        "endOffsets": "194,291,378,470,570,656,733,831,919,1006,1084,1166,1236,1320,1395,1472,1548,1631,1698,1817"
-                    },
-                    "to": {
-                        "startLines": "5,13,14,34,35,36,40,41,109,110,111,112,113,114,115,116,117,119,120,121",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "431,1260,1357,3834,3926,4026,4439,4516,12054,12142,12229,12307,12389,12459,12543,12618,12695,12872,12955,13022",
-                        "endColumns": "93,96,86,91,99,85,76,97,87,86,77,81,69,83,74,76,75,82,66,118",
-                        "endOffsets": "520,1352,1439,3921,4021,4107,4511,4609,12137,12224,12302,12384,12454,12538,12613,12690,12766,12950,13017,13136"
-                    }
-                },
-                {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/f8fe69441aa1b0b4b25aef4adf93eb7a/transformed/core-1.16.0/res/values-or/values-or.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,158,260,363,468,569,671,790",
-                        "endColumns": "102,101,102,104,100,101,118,100",
-                        "endOffsets": "153,255,358,463,564,666,785,886"
-                    },
-                    "to": {
-                        "startLines": "6,7,8,9,10,11,12,118",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "525,628,730,833,938,1039,1141,12771",
-                        "endColumns": "102,101,102,104,100,101,118,100",
-                        "endOffsets": "623,725,828,933,1034,1136,1255,12867"
-                    }
-                },
-                {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/18a7926fbaaaa6ad482108bc8269b740/transformed/play-services-base-18.1.0/res/values-or/values.xml",
-                    "from": {
-                        "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
-                        "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
-                        "startOffsets": "193,300,457,585,698,849,980,1090,1196,1359,1468,1625,1754,1900,2053,2114,2182",
-                        "endColumns": "106,156,127,112,150,130,109,105,162,108,156,128,145,152,60,67,82",
-                        "endOffsets": "299,456,584,697,848,979,1089,1195,1358,1467,1624,1753,1899,2052,2113,2181,2264"
-                    },
-                    "to": {
-                        "startLines": "15,16,17,18,19,20,21,22,24,25,26,27,28,29,30,31,32",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "1444,1555,1716,1848,1965,2120,2255,2369,2619,2786,2899,3060,3193,3343,3500,3565,3637",
-                        "endColumns": "110,160,131,116,154,134,113,109,166,112,160,132,149,156,64,71,86",
-                        "endOffsets": "1550,1711,1843,1960,2115,2250,2364,2474,2781,2894,3055,3188,3338,3495,3560,3632,3719"
-                    }
-                },
-                {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/1c395b7b7aa6cb10c3f4024f6ea4f70e/transformed/material3/res/values-or/values-or.xml",
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/c1229702d558f0396704cca35cd3efcf/transformed/material3/res/values-or/values-or.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -106,24 +21,58 @@
                     }
                 },
                 {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/dad51ef83df3e5372b9136b8c236db40/transformed/credentials-1.2.0-rc01/res/values-or/values-or.xml",
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/c2ef6f98dae270937764a6d1879fa9f9/transformed/foundation/res/values-or/values-or.xml",
                     "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,167",
-                        "endColumns": "111,111",
-                        "endOffsets": "162,274"
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,157,242",
+                        "endColumns": "101,84,87",
+                        "endOffsets": "152,237,325"
                     },
                     "to": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "105,217",
-                        "endColumns": "111,111",
-                        "endOffsets": "212,324"
+                        "startLines": "4,122,123",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "329,13141,13226",
+                        "endColumns": "101,84,87",
+                        "endOffsets": "426,13221,13309"
                     }
                 },
                 {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/68aa82c468273e3abeefdda5738ee7b5/transformed/material/res/values-or/values-or.xml",
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/2f82577dabc5dc077b61d2ceb9393dd2/transformed/ui/res/values-or/values-or.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "105,199,296,383,475,575,661,738,836,924,1011,1089,1171,1241,1325,1400,1477,1553,1636,1703",
+                        "endColumns": "93,96,86,91,99,85,76,97,87,86,77,81,69,83,74,76,75,82,66,118",
+                        "endOffsets": "194,291,378,470,570,656,733,831,919,1006,1084,1166,1236,1320,1395,1472,1548,1631,1698,1817"
+                    },
+                    "to": {
+                        "startLines": "5,13,14,34,35,36,40,41,109,110,111,112,113,114,115,116,117,119,120,121",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "431,1260,1357,3834,3926,4026,4439,4516,12054,12142,12229,12307,12389,12459,12543,12618,12695,12872,12955,13022",
+                        "endColumns": "93,96,86,91,99,85,76,97,87,86,77,81,69,83,74,76,75,82,66,118",
+                        "endOffsets": "520,1352,1439,3921,4021,4107,4511,4609,12137,12224,12302,12384,12454,12538,12613,12690,12766,12950,13017,13136"
+                    }
+                },
+                {
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/ff84ac19e9a30936ca48422d671243d6/transformed/play-services-basement-18.4.0/res/values-or/values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "135",
+                        "endOffsets": "330"
+                    },
+                    "to": {
+                        "startLines": "23",
+                        "startColumns": "4",
+                        "startOffsets": "2479",
+                        "endColumns": "139",
+                        "endOffsets": "2614"
+                    }
+                },
+                {
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/19d47d1a3084ea39ba539d45dd2bab90/transformed/material/res/values-or/values-or.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -140,20 +89,71 @@
                     }
                 },
                 {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/97f14678eae902527aa081ceb7fcbd88/transformed/foundation/res/values-or/values-or.xml",
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/ecb0d39af450fca17ce91be64582ea16/transformed/credentials-1.3.0/res/values-or/values-or.xml",
                     "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,157,242",
-                        "endColumns": "101,84,87",
-                        "endOffsets": "152,237,325"
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,167",
+                        "endColumns": "111,111",
+                        "endOffsets": "162,274"
                     },
                     "to": {
-                        "startLines": "4,122,123",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "329,13141,13226",
-                        "endColumns": "101,84,87",
-                        "endOffsets": "426,13221,13309"
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "105,217",
+                        "endColumns": "111,111",
+                        "endOffsets": "212,324"
+                    }
+                },
+                {
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/29cd9f689bc35db6c2003e0e90c3ba20/transformed/play-services-base-18.5.0/res/values-or/values.xml",
+                    "from": {
+                        "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
+                        "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+                        "startOffsets": "193,300,457,585,698,849,980,1090,1196,1359,1468,1625,1754,1900,2053,2114,2182",
+                        "endColumns": "106,156,127,112,150,130,109,105,162,108,156,128,145,152,60,67,82",
+                        "endOffsets": "299,456,584,697,848,979,1089,1195,1358,1467,1624,1753,1899,2052,2113,2181,2264"
+                    },
+                    "to": {
+                        "startLines": "15,16,17,18,19,20,21,22,24,25,26,27,28,29,30,31,32",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "1444,1555,1716,1848,1965,2120,2255,2369,2619,2786,2899,3060,3193,3343,3500,3565,3637",
+                        "endColumns": "110,160,131,116,154,134,113,109,166,112,160,132,149,156,64,71,86",
+                        "endOffsets": "1550,1711,1843,1960,2115,2250,2364,2474,2781,2894,3055,3188,3338,3495,3560,3632,3719"
+                    }
+                },
+                {
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/11c524cfa6535bacc876c60c7cea64da/transformed/core-1.16.0/res/values-or/values-or.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,158,260,363,468,569,671,790",
+                        "endColumns": "102,101,102,104,100,101,118,100",
+                        "endOffsets": "153,255,358,463,564,666,785,886"
+                    },
+                    "to": {
+                        "startLines": "6,7,8,9,10,11,12,118",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "525,628,730,833,938,1039,1141,12771",
+                        "endColumns": "102,101,102,104,100,101,118,100",
+                        "endOffsets": "623,725,828,933,1034,1136,1255,12867"
+                    }
+                },
+                {
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/91d7d46b99c83d053ae364bd2a44fd6a/transformed/browser-1.4.0/res/values-or/values-or.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,165,270,383",
+                        "endColumns": "109,104,112,108",
+                        "endOffsets": "160,265,378,487"
+                    },
+                    "to": {
+                        "startLines": "33,37,38,39",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "3724,4112,4217,4330",
+                        "endColumns": "109,104,112,108",
+                        "endOffsets": "3829,4212,4325,4434"
                     }
                 }
             ]

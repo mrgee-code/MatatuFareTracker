@@ -43,7 +43,11 @@ class ReportFareViewModel(
                 if (existingReportId != null) {
                     repository.updateFareReport(existingReportId, routeId, amount, note, timeOfDay)
                 } else {
-                    val userId = authRepository.ensureSignedIn()
+                    val userId = authRepository.currentUserId
+                    if (userId == null) {
+                        _saveState.value = SaveState.Error("User not signed in")
+                        return@launch
+                    }
                     // Bump the reporter's trust score and snapshot it onto the
                     // report itself, so the UI can show a "Trusted" badge later
                     // without an extra join back to the users collection.

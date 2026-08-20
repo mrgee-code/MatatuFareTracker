@@ -1,29 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.mrgeecode.matatufaretracker.app-mergeDebugResources-57:/values-v21/values-v21.xml",
+            "outputFile": "com.mrgeecode.matatufaretracker.app-mergeDebugResources-56:/values-v21/values-v21.xml",
             "map": [
                 {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/a4023065dc87b6ee19ae3dd5bddb3294/transformed/credentials-play-services-auth-1.2.0-rc01/res/values-v21/values-v21.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endLines": "9",
-                        "endColumns": "12",
-                        "endOffsets": "543"
-                    },
-                    "to": {
-                        "startLines": "10",
-                        "startColumns": "4",
-                        "startOffsets": "864",
-                        "endLines": "17",
-                        "endColumns": "12",
-                        "endOffsets": "1352"
-                    }
-                },
-                {
-                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/f8fe69441aa1b0b4b25aef4adf93eb7a/transformed/core-1.16.0/res/values-v21/values-v21.xml",
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/11c524cfa6535bacc876c60c7cea64da/transformed/core-1.16.0/res/values-v21/values-v21.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,13",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",
@@ -39,6 +20,25 @@
                         "endLines": "2,3,4,5,6,7,8,9,20,25",
                         "endColumns": "117,63,66,63,115,125,125,127,12,12",
                         "endOffsets": "168,232,299,363,479,605,731,859,1524,1876"
+                    }
+                },
+                {
+                    "source": "/home/emobilis/.gradle/caches/9.5.0/transforms/ff8c5396b3c743900e9af82a6bb888a9/transformed/credentials-play-services-auth-1.3.0/res/values-v21/values-v21.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "9",
+                        "endColumns": "12",
+                        "endOffsets": "543"
+                    },
+                    "to": {
+                        "startLines": "10",
+                        "startColumns": "4",
+                        "startOffsets": "864",
+                        "endLines": "17",
+                        "endColumns": "12",
+                        "endOffsets": "1352"
                     }
                 }
             ]

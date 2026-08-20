@@ -59,7 +59,7 @@ class RouteDetailViewModel(
     private fun loadFavoriteStatus() {
         viewModelScope.launch {
             try {
-                val userId = authRepository.ensureSignedIn()
+                val userId = authRepository.currentUserId ?: return@launch
                 _isFavorite.value = routeId in userRepository.getFavoriteRouteIds(userId)
             } catch (e: Exception) {
                 // Non-critical — leave as not-favorited if this fails.
@@ -73,7 +73,7 @@ class RouteDetailViewModel(
 
         viewModelScope.launch {
             try {
-                val userId = authRepository.ensureSignedIn()
+                val userId = authRepository.currentUserId ?: return@launch
                 userRepository.setFavorite(userId, routeId, newValue)
 
                 val topic = topicForRoute(routeId)
