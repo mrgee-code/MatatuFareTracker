@@ -176,11 +176,6 @@ fun AppNavGraph(
                     navController.navigate(Screen.ReportFare.createRoute(rId, reportId)) {
                         launchSingleTop = true
                     }
-                },
-                onEditRouteClick = { rId ->
-                    navController.navigate(Screen.EditRoute.createRoute(rId)) {
-                        launchSingleTop = true
-                    }
                 }
             )
         }
