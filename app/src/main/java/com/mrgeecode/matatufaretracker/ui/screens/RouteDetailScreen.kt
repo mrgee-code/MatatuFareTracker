@@ -277,6 +277,8 @@ fun RouteDetailScreen(
 @Composable
 private fun HikeBadge(status: FareHikeStatus?) {
     when (status) {
+        // Flame = fare running hot (hiked), snowflake = fare running cold (dropped).
+        // Colors unchanged: red for hiked, green for dropped.
         is FareHikeStatus.Hiked -> DashboardBadge(
             icon = Icons.Default.Whatshot,
             label = "Hiked +${status.percentAbove}%",
