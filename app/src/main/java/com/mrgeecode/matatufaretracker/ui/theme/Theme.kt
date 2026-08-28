@@ -35,7 +35,10 @@ private val DarkColors = darkColorScheme(
 @Composable
 fun MatatuFareTrackerTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    // Was `true` — that let Android 12+ dynamic (wallpaper-based) colors silently
+    // override the yellow/black brand palette. Brand identity should win by default;
+    // only opt into dynamic color deliberately (e.g. behind a settings toggle).
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -46,7 +49,6 @@ fun MatatuFareTrackerTheme(
         darkTheme -> DarkColors
         else -> LightColors
     }
-
     MaterialTheme(
         colorScheme = colorScheme,
         typography = AppTypography,

@@ -34,6 +34,13 @@ class RouteDetailViewModel(
     private val _isFavorite = MutableStateFlow(false)
     val isFavorite: StateFlow<Boolean> = _isFavorite.asStateFlow()
 
+    /** Current signed-in user's id. The UI uses this to decide whether to show
+     *  edit/delete on a given report — only the original reporter can modify
+     *  it. This is a UX nicety; the real enforcement is server-side in
+     *  Firestore Security Rules, which is what actually blocks the write. */
+    val currentUserId: String? get() = authRepository.currentUserId
+
+
     init {
         load()
         loadFavoriteStatus()

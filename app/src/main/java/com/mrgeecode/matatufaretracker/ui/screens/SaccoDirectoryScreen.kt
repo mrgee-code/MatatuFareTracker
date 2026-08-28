@@ -1,35 +1,27 @@
 package com.mrgeecode.matatufaretracker.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.DirectionsBus
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.mrgeecode.matatufaretracker.ui.theme.DashboardStyle
+import com.mrgeecode.matatufaretracker.ui.theme.FareYellow
 import com.mrgeecode.matatufaretracker.viewmodel.SaccoDirectoryUiState
 import com.mrgeecode.matatufaretracker.viewmodel.SaccoDirectoryViewModel
 import com.mrgeecode.matatufaretracker.viewmodel.SaccoSummary
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SaccoDirectoryScreen(
     onBackClick: () -> Unit,
@@ -41,20 +33,22 @@ fun SaccoDirectoryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("SACCO Directory") },
+                title = { Text("SACCO Directory", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
                     }
-                }
+                },
+                colors = DashboardStyle.brandedTopBarColors()
             )
-        }
+        },
+        containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
         when (val state = uiState) {
             is SaccoDirectoryUiState.Loading -> Box(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 contentAlignment = Alignment.Center
-            ) { CircularProgressIndicator() }
+            ) { CircularProgressIndicator(color = FareYellow) }
 
             is SaccoDirectoryUiState.Error -> Box(
                 modifier = Modifier.fillMaxSize().padding(padding),
@@ -67,7 +61,19 @@ fun SaccoDirectoryScreen(
                         modifier = Modifier.fillMaxSize().padding(padding),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("No SACCOs yet. Add one when creating or editing a route.")
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(
+                                Icons.Default.DirectionsBus,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                                modifier = Modifier.size(40.dp)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                "No SACCOs yet. Add one when creating or editing a route.",
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            )
+                        }
                     }
                 } else {
                     LazyColumn(
@@ -87,23 +93,32 @@ fun SaccoDirectoryScreen(
 
 @Composable
 private fun SaccoCard(sacco: SaccoSummary, onClick: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        androidx.compose.foundation.layout.Row(
+    Card(
+        shape = DashboardStyle.CardCorner,
+        colors = DashboardStyle.cardColors(),
+        elevation = DashboardStyle.cardElevation(),
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                Icons.Default.DirectionsBus,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary
-            )
-            androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(start = 8.dp))
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(FareYellow.copy(alpha = 0.18f), DashboardStyle.SmallCardCorner),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Default.DirectionsBus, contentDescription = null, tint = FareYellow)
+            }
+            Spacer(modifier = Modifier.width(12.dp))
             Column {
-                Text(sacco.name, style = MaterialTheme.typography.titleMedium)
+                Text(sacco.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
                     "${sacco.routeCount} route${if (sacco.routeCount == 1) "" else "s"} · Avg KSh ${sacco.averageFare.toInt()}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
                 )
             }
         }

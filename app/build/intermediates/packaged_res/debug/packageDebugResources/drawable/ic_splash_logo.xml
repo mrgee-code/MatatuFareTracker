@@ -1,9 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp"
-    android:height="48dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Upper body + roof, dark, rounded top corners -->
     <path
         android:fillColor="#1B1B1B"
-        android:pathData="M4,16c0,0.88 0.39,1.67 1,2.22V20c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h8v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1.78c0.61,-0.55 1,-1.34 1,-2.22V6c0,-3.5 -3.58,-4 -8,-4s-8,0.5 -8,4v10zM7.5,17C6.67,17 6,16.33 6,15.5S6.67,14 7.5,14 9,14.67 9,15.5 8.33,17 7.5,17zM16.5,17c-0.83,0 -1.5,-0.67 -1.5,-1.5S15.67,14 16.5,14s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM18,11H6V6h12v5z" />
+        android:pathData="M20,28 Q14,28 14,34 L14,66 L94,66 L94,34 Q94,28 88,28 Z" />
+
+    <!-- Lower green stripe band, rounded bottom corners (matatu livery accent) -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M14,66 L94,66 L94,70 Q94,76 88,76 L20,76 Q14,76 14,70 Z" />
+
+    <!-- Left window (background-colored, reads as a cutout against the yellow splash background) -->
+    <path
+        android:fillColor="#F9A825"
+        android:pathData="M20,34 L46,34 L46,56 L22,56 Q20,56 20,54 Z" />
+
+    <!-- Right window -->
+    <path
+        android:fillColor="#F9A825"
+        android:pathData="M52,34 L86,34 Q88,34 88,36 L88,54 Q88,56 86,56 L52,56 Z" />
+
+    <!-- Left wheel -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M32,82 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#F9A825"
+        android:pathData="M32,82 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+
+    <!-- Right wheel -->
+    <path
+        android:fillColor="#1B1B1B"
+        android:pathData="M76,82 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#F9A825"
+        android:pathData="M76,82 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+
 </vector>

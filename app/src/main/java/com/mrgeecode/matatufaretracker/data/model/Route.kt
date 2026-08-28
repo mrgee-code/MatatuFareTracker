@@ -1,7 +1,5 @@
 package com.mrgeecode.matatufaretracker.data.model
-
 import com.google.firebase.Timestamp
-
 data class Route(
     val id: String = "",
     val origin: String = "",

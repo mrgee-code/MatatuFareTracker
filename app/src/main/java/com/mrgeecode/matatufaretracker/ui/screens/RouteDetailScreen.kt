@@ -1,61 +1,38 @@
 package com.mrgeecode.matatufaretracker.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AcUnit
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
-import androidx.compose.material.icons.filled.TrendingDown
-import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material.icons.filled.Verified
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberSwipeToDismissBoxState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.Whatshot
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mrgeecode.matatufaretracker.data.model.FareReport
 import com.mrgeecode.matatufaretracker.data.model.TRUSTED_REPORTER_THRESHOLD
 import com.mrgeecode.matatufaretracker.ui.components.FareTrendChart
+import com.mrgeecode.matatufaretracker.ui.theme.DashboardBadge
+import com.mrgeecode.matatufaretracker.ui.theme.DashboardStyle
+import com.mrgeecode.matatufaretracker.ui.theme.FareBlack
+import com.mrgeecode.matatufaretracker.ui.theme.FareGreen
+import com.mrgeecode.matatufaretracker.ui.theme.FareRed
+import com.mrgeecode.matatufaretracker.ui.theme.FareYellow
 import com.mrgeecode.matatufaretracker.util.FareHikeStatus
 import com.mrgeecode.matatufaretracker.util.detectFareHike
 import com.mrgeecode.matatufaretracker.util.relativeTime
@@ -81,6 +58,7 @@ fun RouteDetailScreen(
 
     val uiState by viewModel.uiState.collectAsState()
     val isFavorite by viewModel.isFavorite.collectAsState()
+    val currentUserId = viewModel.currentUserId
     var showDeleteRouteDialog by remember { mutableStateOf(false) }
     var reportPendingDeletion by remember { mutableStateOf<String?>(null) }
 
@@ -94,7 +72,7 @@ fun RouteDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Route Detail") },
+                title = { Text("Route Detail", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
@@ -104,8 +82,7 @@ fun RouteDetailScreen(
                     IconButton(onClick = { viewModel.toggleFavorite() }) {
                         Icon(
                             if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
-                            contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                            tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                            contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites"
                         )
                     }
                     IconButton(onClick = { onEditRouteClick(routeId) }) {
@@ -114,14 +91,20 @@ fun RouteDetailScreen(
                     IconButton(onClick = { showDeleteRouteDialog = true }) {
                         Icon(Icons.Default.Delete, contentDescription = "Delete route")
                     }
-                }
+                },
+                colors = DashboardStyle.brandedTopBarColors()
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { onReportFareClick(routeId, null) }) {
+            FloatingActionButton(
+                onClick = { onReportFareClick(routeId, null) },
+                containerColor = FareYellow,
+                contentColor = FareBlack
+            ) {
                 Icon(Icons.Default.Add, contentDescription = "Report a fare")
             }
-        }
+        },
+        containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
         when (val state = uiState) {
             is RouteDetailUiState.Loading -> LoadingBox(padding)
@@ -136,45 +119,82 @@ fun RouteDetailScreen(
 
                 Column(modifier = Modifier.fillMaxSize().padding(padding)) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text(state.route.displayName, style = MaterialTheme.typography.titleLarge)
-                        if (state.route.saccoName.isNotBlank()) {
-                            Text(
-                                state.route.saccoName,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        if (state.route.stageName.isNotBlank()) {
-                            Text(state.route.stageName, style = MaterialTheme.typography.bodyMedium)
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                "Average fare: KSh ${state.route.averageFare.toInt()}",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.secondary
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            HikeBadge(hikeStatus)
-                        }
+                        // Header stat card
+                        Card(
+                            shape = DashboardStyle.CardCorner,
+                            colors = DashboardStyle.cardColors(),
+                            elevation = DashboardStyle.cardElevation(),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(20.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(
+                                        Icons.Default.DirectionsBus,
+                                        contentDescription = null,
+                                        tint = FareYellow,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        state.route.displayName,
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                if (state.route.saccoName.isNotBlank()) {
+                                    Text(
+                                        state.route.saccoName,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                                        modifier = Modifier.padding(top = 2.dp)
+                                    )
+                                }
+                                if (state.route.stageName.isNotBlank()) {
+                                    Text(
+                                        state.route.stageName,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                    )
+                                }
 
-                        if (state.reports.size >= 2) {
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                "Fare trend (oldest → newest)",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                            )
-                            FareTrendChart(
-                                reportsNewestFirst = state.reports,
-                                averageFare = state.route.averageFare,
-                                modifier = Modifier.padding(top = 4.dp)
-                            )
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        "KSh ${state.route.averageFare.toInt()}",
+                                        style = MaterialTheme.typography.headlineSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = FareBlack
+                                    )
+                                    Text(
+                                        " avg fare",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    HikeBadge(hikeStatus)
+                                }
+
+                                if (state.reports.size >= 2) {
+                                    Spacer(modifier = Modifier.height(16.dp))
+                                    Text(
+                                        "Fare trend (oldest → newest)",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                    )
+                                    FareTrendChart(
+                                        reportsNewestFirst = state.reports,
+                                        averageFare = state.route.averageFare,
+                                        modifier = Modifier.padding(top = 4.dp)
+                                    )
+                                }
+                            }
                         }
                     }
 
                     Text(
                         "Recent reports",
                         style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
 
@@ -183,16 +203,29 @@ fun RouteDetailScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("No fare reports yet. Tap + to add the first one.")
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Icon(
+                                    Icons.Default.DirectionsBus,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                                    modifier = Modifier.size(40.dp)
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    "No fare reports yet. Tap + to add the first one.",
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                )
+                            }
                         }
                     } else {
                         LazyColumn(
                             contentPadding = PaddingValues(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             items(state.reports, key = { it.id }) { report ->
                                 FareReportRow(
                                     report = report,
+                                    isOwnReport = report.userId == currentUserId,
                                     onEdit = { onReportFareClick(routeId, report.id) },
                                     onRequestDelete = { reportPendingDeletion = report.id }
                                 )
@@ -213,11 +246,12 @@ fun RouteDetailScreen(
                 TextButton(onClick = {
                     showDeleteRouteDialog = false
                     viewModel.deleteRoute()
-                }) { Text("Delete") }
+                }) { Text("Delete", color = FareRed) }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteRouteDialog = false }) { Text("Cancel") }
-            }
+            },
+            shape = DashboardStyle.CardCorner
         )
     }
 
@@ -230,11 +264,12 @@ fun RouteDetailScreen(
                 TextButton(onClick = {
                     viewModel.deleteReport(reportId)
                     reportPendingDeletion = null
-                }) { Text("Delete") }
+                }) { Text("Delete", color = FareRed) }
             },
             dismissButton = {
                 TextButton(onClick = { reportPendingDeletion = null }) { Text("Cancel") }
-            }
+            },
+            shape = DashboardStyle.CardCorner
         )
     }
 }
@@ -242,46 +277,16 @@ fun RouteDetailScreen(
 @Composable
 private fun HikeBadge(status: FareHikeStatus?) {
     when (status) {
-        is FareHikeStatus.Hiked -> Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.error.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
-                .padding(horizontal = 8.dp, vertical = 4.dp)
-        ) {
-            Icon(
-                Icons.Default.TrendingUp,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.error,
-                modifier = Modifier.width(16.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                "Hiked +${status.percentAbove}%",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.error
-            )
-        }
-
-        is FareHikeStatus.Dropped -> Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
-                .padding(horizontal = 8.dp, vertical = 4.dp)
-        ) {
-            Icon(
-                Icons.Default.TrendingDown,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier.width(16.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                "Down ${status.percentBelow}%",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.secondary
-            )
-        }
-
+        is FareHikeStatus.Hiked -> DashboardBadge(
+            icon = Icons.Default.Whatshot,
+            label = "Hiked +${status.percentAbove}%",
+            color = FareRed
+        )
+        is FareHikeStatus.Dropped -> DashboardBadge(
+            icon = Icons.Default.AcUnit,
+            label = "Down ${status.percentBelow}%",
+            color = FareGreen
+        )
         else -> Unit // Normal or not enough data — no badge
     }
 }
@@ -291,24 +296,22 @@ private fun LoadingBox(padding: PaddingValues) {
     Box(
         modifier = Modifier.fillMaxSize().padding(padding),
         contentAlignment = Alignment.Center
-    ) { CircularProgressIndicator() }
+    ) { CircularProgressIndicator(color = FareYellow) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun FareReportRow(
     report: FareReport,
+    isOwnReport: Boolean,
     onEdit: () -> Unit,
     onRequestDelete: () -> Unit
 ) {
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
-            if (value == SwipeToDismissBoxValue.EndToStart) {
+            if (isOwnReport && value == SwipeToDismissBoxValue.EndToStart) {
                 onRequestDelete()
             }
-            // Always snap back — actual removal happens if/when the
-            // confirmation dialog is accepted (row then disappears because
-            // it's removed from the underlying list, not because of this swipe).
             false
         }
     )
@@ -316,11 +319,12 @@ private fun FareReportRow(
     SwipeToDismissBox(
         state = dismissState,
         enableDismissFromStartToEnd = false,
+        enableDismissFromEndToStart = isOwnReport,
         backgroundContent = {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.error),
+                    .background(FareRed, DashboardStyle.SmallCardCorner),
                 contentAlignment = Alignment.CenterEnd
             ) {
                 Icon(
@@ -332,43 +336,57 @@ private fun FareReportRow(
             }
         }
     ) {
-        Card(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            shape = DashboardStyle.SmallCardCorner,
+            colors = DashboardStyle.cardColors(),
+            elevation = DashboardStyle.cardElevation(),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(12.dp),
+                    .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("KSh ${report.amount.toInt()} · ${report.timeOfDay.lowercase().replaceFirstChar { it.uppercase() }}")
+                        Text(
+                            "KSh ${report.amount.toInt()} · ${report.timeOfDay.lowercase().replaceFirstChar { it.uppercase() }}",
+                            fontWeight = FontWeight.SemiBold
+                        )
                         if (report.reporterReportCount >= TRUSTED_REPORTER_THRESHOLD) {
                             Spacer(modifier = Modifier.width(6.dp))
                             Icon(
                                 Icons.Default.Verified,
                                 contentDescription = "Trusted reporter",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.width(14.dp)
+                                tint = FareYellow,
+                                modifier = Modifier.size(14.dp)
                             )
                         }
                     }
                     if (report.note.isNotBlank()) {
-                        Text(report.note, style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            report.note,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+                        )
                     }
                     val timeAgo = relativeTime(report.createdAt)
                     if (timeAgo.isNotEmpty()) {
                         Text(
                             timeAgo,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                         )
                     }
                 }
-                IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit report")
-                }
-                IconButton(onClick = onRequestDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Delete report")
+                if (isOwnReport) {
+                    IconButton(onClick = onEdit) {
+                        Icon(Icons.Default.Edit, contentDescription = "Edit report")
+                    }
+                    IconButton(onClick = onRequestDelete) {
+                        Icon(Icons.Default.Delete, contentDescription = "Delete report", tint = FareRed)
+                    }
                 }
             }
         }

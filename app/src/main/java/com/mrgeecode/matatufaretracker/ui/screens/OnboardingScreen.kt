@@ -1,16 +1,7 @@
 package com.mrgeecode.matatufaretracker.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -18,19 +9,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.TrendingUp
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.mrgeecode.matatufaretracker.ui.theme.FareBlack
+import com.mrgeecode.matatufaretracker.ui.theme.FareYellow
 import kotlinx.coroutines.launch
 
 private data class OnboardingPage(
@@ -82,9 +71,17 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                             scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
                         }
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = FareYellow,
+                        contentColor = FareBlack
+                    ),
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+                    modifier = Modifier.fillMaxWidth().height(52.dp)
                 ) {
-                    Text(if (isLastPage) "Get started" else "Next")
+                    Text(
+                        if (isLastPage) "Get started" else "Next",
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
 
                 if (!isLastPage) {
@@ -92,7 +89,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                         onClick = onFinish,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Skip")
+                        Text("Skip", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                     }
                 }
             }
@@ -120,15 +117,15 @@ private fun OnboardingPageContent(page: OnboardingPage) {
     ) {
         Box(
             modifier = Modifier
-                .size(96.dp)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f), CircleShape),
+                .size(104.dp)
+                .background(FareYellow.copy(alpha = 0.18f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 page.icon,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(48.dp)
+                tint = FareYellow,
+                modifier = Modifier.size(52.dp)
             )
         }
 
@@ -137,6 +134,7 @@ private fun OnboardingPageContent(page: OnboardingPage) {
         Text(
             page.title,
             style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
 
@@ -158,10 +156,11 @@ private fun PageIndicator(pageCount: Int, currentPage: Int, modifier: Modifier =
             val isSelected = index == currentPage
             Box(
                 modifier = Modifier
-                    .size(if (isSelected) 10.dp else 8.dp)
+                    .height(8.dp)
+                    .width(if (isSelected) 24.dp else 8.dp)
                     .background(
-                        if (isSelected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                        if (isSelected) FareYellow
+                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f),
                         CircleShape
                     )
             )

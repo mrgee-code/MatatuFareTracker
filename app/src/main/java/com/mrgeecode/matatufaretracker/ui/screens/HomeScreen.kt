@@ -1,17 +1,19 @@
 package com.mrgeecode.matatufaretracker.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
@@ -22,10 +24,10 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,9 +43,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mrgeecode.matatufaretracker.data.model.Route
 import com.mrgeecode.matatufaretracker.data.repository.AuthRepository
+import com.mrgeecode.matatufaretracker.ui.theme.DashboardStyle
+import com.mrgeecode.matatufaretracker.ui.theme.FareBlack
+import com.mrgeecode.matatufaretracker.ui.theme.FareYellow
 import com.mrgeecode.matatufaretracker.viewmodel.HomeUiState
 import com.mrgeecode.matatufaretracker.viewmodel.HomeViewModel
 
@@ -70,7 +76,7 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Matatu Fare Tracker") },
+                title = { Text("Matatu Fare Tracker", fontWeight = FontWeight.SemiBold) },
                 actions = {
                     IconButton(onClick = onTripPlannerClick) {
                         Icon(Icons.Default.SwapHoriz, contentDescription = "Plan a trip")
@@ -89,14 +95,20 @@ fun HomeScreen(
                             contentDescription = "Sign Out"
                         )
                     }
-                }
+                },
+                colors = DashboardStyle.brandedTopBarColors()
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = onAddRouteClick) {
+            FloatingActionButton(
+                onClick = onAddRouteClick,
+                containerColor = FareYellow,
+                contentColor = FareBlack
+            ) {
                 Icon(Icons.Default.Add, contentDescription = "Add route")
             }
-        }
+        },
+        containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
         Column(
             modifier = Modifier
@@ -116,6 +128,7 @@ fun HomeScreen(
                     }
                 },
                 singleLine = true,
+                shape = DashboardStyle.PillCorner,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -131,8 +144,16 @@ fun HomeScreen(
                         contentDescription = null
                     )
                 },
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = FareYellow,
+                    selectedLabelColor = FareBlack,
+                    selectedLeadingIconColor = FareBlack
+                ),
+                shape = DashboardStyle.PillCorner,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
+
+            Spacer(modifier = Modifier.height(4.dp))
 
             when (val state = uiState) {
                 is HomeUiState.Loading -> LoadingState()
@@ -152,14 +173,14 @@ fun HomeScreen(
 @Composable
 private fun LoadingState() {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator()
+        CircularProgressIndicator(color = FareYellow)
     }
 }
 
 @Composable
 private fun ErrorState(message: String) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text("Something went wrong: $message")
+        Text("Something went wrong: $message", color = MaterialTheme.colorScheme.error)
     }
 }
 
@@ -173,9 +194,19 @@ private fun RouteList(
 ) {
     if (routes.isEmpty()) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(
-                if (isFiltered) "No routes match." else "No routes yet. Tap + to add one."
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    Icons.Default.DirectionsBus,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                    modifier = Modifier.size(40.dp)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    if (isFiltered) "No routes match." else "No routes yet. Tap + to add one.",
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                )
+            }
         }
         return
     }
@@ -204,34 +235,61 @@ private fun RouteCard(
     onToggleFavorite: () -> Unit
 ) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        onClick = onClick
+        shape = DashboardStyle.CardCorner,
+        colors = DashboardStyle.cardColors(),
+        elevation = DashboardStyle.cardElevation(),
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+            modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 14.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .padding(end = 0.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    Icons.Default.DirectionsBus,
+                    contentDescription = null,
+                    tint = FareYellow
+                )
+            }
+            Spacer(modifier = Modifier.width(4.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = route.displayName, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = route.displayName,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
                 if (route.saccoName.isNotBlank()) {
-                    Text(text = route.saccoName, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = route.saccoName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    )
                 } else if (route.stageName.isNotBlank()) {
-                    Text(text = route.stageName, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = route.stageName,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    )
                 }
                 Text(
-                    text = "Avg fare: KSh ${route.averageFare.toInt()}",
+                    text = "KSh ${route.averageFare.toInt()}",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.secondary
+                    fontWeight = FontWeight.SemiBold,
+                    color = FareBlack,
+                    modifier = Modifier.padding(top = 2.dp)
                 )
             }
             IconButton(onClick = onToggleFavorite) {
                 Icon(
                     if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                     contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                    tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                    tint = if (isFavorite) FareYellow else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
                 )
             }
         }

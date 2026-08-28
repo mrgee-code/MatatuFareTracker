@@ -1,36 +1,28 @@
 package com.mrgeecode.matatufaretracker.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material.icons.filled.DirectionsBus
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mrgeecode.matatufaretracker.data.model.Route
+import com.mrgeecode.matatufaretracker.ui.theme.DashboardStyle
+import com.mrgeecode.matatufaretracker.ui.theme.FareYellow
 import com.mrgeecode.matatufaretracker.viewmodel.SaccoRoutesUiState
 import com.mrgeecode.matatufaretracker.viewmodel.SaccoRoutesViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SaccoRoutesScreen(
     saccoName: String,
@@ -50,20 +42,22 @@ fun SaccoRoutesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(saccoName) },
+                title = { Text(saccoName, fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
                     }
-                }
+                },
+                colors = DashboardStyle.brandedTopBarColors()
             )
-        }
+        },
+        containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
         when (val state = uiState) {
             is SaccoRoutesUiState.Loading -> Box(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 contentAlignment = Alignment.Center
-            ) { CircularProgressIndicator() }
+            ) { CircularProgressIndicator(color = FareYellow) }
 
             is SaccoRoutesUiState.Error -> Box(
                 modifier = Modifier.fillMaxSize().padding(padding),
@@ -94,14 +88,27 @@ fun SaccoRoutesScreen(
 
 @Composable
 private fun SaccoRouteRow(route: Route, onClick: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(route.displayName, style = MaterialTheme.typography.titleMedium)
-            Text(
-                "Avg fare: KSh ${route.averageFare.toInt()}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondary
-            )
+    Card(
+        shape = DashboardStyle.CardCorner,
+        colors = DashboardStyle.cardColors(),
+        elevation = DashboardStyle.cardElevation(),
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Default.DirectionsBus, contentDescription = null, tint = FareYellow)
+            Spacer(modifier = Modifier.width(10.dp))
+            Column {
+                Text(route.displayName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "Avg fare: KSh ${route.averageFare.toInt()}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                )
+            }
         }
     }
 }
