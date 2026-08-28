@@ -44,8 +44,7 @@ import com.mrgeecode.matatufaretracker.viewmodel.RouteDetailViewModel
 fun RouteDetailScreen(
     routeId: String,
     onBackClick: () -> Unit,
-    onReportFareClick: (routeId: String, reportId: String?) -> Unit,
-    onEditRouteClick: (routeId: String) -> Unit
+    onReportFareClick: (routeId: String, reportId: String?) -> Unit
 ) {
     val viewModel: RouteDetailViewModel = viewModel(
         factory = object : ViewModelProvider.Factory {
@@ -59,12 +58,8 @@ fun RouteDetailScreen(
     val uiState by viewModel.uiState.collectAsState()
     val isFavorite by viewModel.isFavorite.collectAsState()
     val currentUserId = viewModel.currentUserId
-    var showDeleteRouteDialog by remember { mutableStateOf(false) }
     var reportPendingDeletion by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(uiState) {
-        if (uiState is RouteDetailUiState.RouteDeleted) onBackClick()
-    }
     LaunchedEffect(Unit) {
         viewModel.load()
     }
@@ -84,12 +79,6 @@ fun RouteDetailScreen(
                             if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                             contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites"
                         )
-                    }
-                    IconButton(onClick = { onEditRouteClick(routeId) }) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit route")
-                    }
-                    IconButton(onClick = { showDeleteRouteDialog = true }) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete route")
                     }
                 },
                 colors = DashboardStyle.brandedTopBarColors()
@@ -235,24 +224,6 @@ fun RouteDetailScreen(
                 }
             }
         }
-    }
-
-    if (showDeleteRouteDialog) {
-        AlertDialog(
-            onDismissRequest = { showDeleteRouteDialog = false },
-            title = { Text("Delete this route?") },
-            text = { Text("This removes the route and all its fare reports. This can't be undone.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    showDeleteRouteDialog = false
-                    viewModel.deleteRoute()
-                }) { Text("Delete", color = FareRed) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDeleteRouteDialog = false }) { Text("Cancel") }
-            },
-            shape = DashboardStyle.CardCorner
-        )
     }
 
     reportPendingDeletion?.let { reportId ->
